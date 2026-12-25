@@ -1,0 +1,89 @@
+/* Vintage Christmas Polaroid Photo Booth */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 30px 15px; min-height: 100vh; background: #eee5d7; color: #57463e; font-family: Georgia, serif; text-align: center; overflow-x: hidden; }
+header, main, footer { position: relative; z-index: 1; }
+.subtitle { font-size: 11px; letter-spacing: 3px; color: #8e6b60; }
+h1 { font-size: clamp(32px, 6vw, 52px); font-weight: normal; color: #873f46; margin: 15px 0; }
+h1 em { font-weight: normal; }
+.description { font-size: 12px; letter-spacing: 2px; }
+.container { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 50px; max-width: 900px; margin: 50px auto; }
+.preview-section { width: 280px; max-width: 100%; }
+.polaroid { position: relative; width: 100%; padding: 18px 16px 28px; background: #e9dcc4; box-shadow: 6px 10px 25px #59473555; transform: rotate(-1deg); border: 1px solid #c9bba5; }
+.tape { position: absolute; width: 90px; height: 25px; top: -12px; left: 50%; transform: translateX(-50%) rotate(-8deg); background: #b6a47c99; z-index: 2; }
+.film-header { font-size: 10px; letter-spacing: 1px; margin-bottom: 12px; }
+.photos { display: grid; gap: 7px; }
+.photo-slot { aspect-ratio: 1.65; background: #c5b7a3; display: flex; justify-content: center; align-items: center; color: #f6ecdd; font-size: 24px; overflow: hidden; }
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.15) contrast(0.94); }
+.film-footer { font-style: italic; font-size: 17px; margin-top: 22px; }
+.preview-guide { margin-top: 25px; font-size: 12px; color: #8c7465; }
+.sticker-layer { position: absolute; inset: 0; pointer-events: none; }
+.placed-sticker { position: absolute; transform: translate(-50%, -50%); background: transparent; border: 1px solid transparent; padding: 0; line-height: 1.2; cursor: grab; touch-action: none; user-select: none; pointer-events: auto; }
+.placed-sticker:active { cursor: grabbing; }
+.placed-sticker.selected { border: 1px dashed #9b4b51; border-radius: 5px; background: #ffffff44; }
+.control-section { width: 320px; max-width: 100%; text-align: left; }
+h3 { font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 2px; color: #8c5651; margin: 25px 0 15px; }
+.color-options { display: flex; gap: 15px; }
+.color-btn { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff6eb; box-shadow: 0 0 0 1px #b7a393; cursor: pointer; }
+.color-btn.active { outline: 2px solid #873f46; outline-offset: 2px; }
+.sticker-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.sticker-options button { padding: 10px; font-size: 25px; background: #fbf2e6; border: 1px solid #d5c4b2; border-radius: 7px; cursor: pointer; }
+.sticker-editor { background: #f8f0e4; border: 1px solid #d4c2af; border-radius: 7px; padding: 15px; margin-top: 15px; }
+.sticker-editor label { display: block; font-family: Arial, sans-serif; font-size: 12px; margin-bottom: 12px; }
+#stickerSize { width: 100%; accent-color: #873f46; }
+.button-row { display: flex; gap: 10px; margin-top: 10px; }
+button { font-family: Arial, sans-serif; }
+.button-row button { flex: 1; }
+.camera-container { position: relative; }
+#camera { width: 100%; aspect-ratio: 1.6; object-fit: cover; transform: scaleX(-1); background: #453b35; border: 5px solid #d2bfa7; }
+.countdown { position: absolute; inset: 0; display: grid; place-items: center; font-size: 70px; color: white; text-shadow: 0 2px 10px black; }
+.countdown[hidden] { display: none; }
+#status { font-family: Arial, sans-serif; font-size: 12px; text-align: center; min-height: 30px; }
+.control-section button:not(.color-btn):not(.sticker-options button) { cursor: pointer; }
+.main-btn, #savePhoto, #retryPhoto, .button-row button { padding: 12px; border-radius: 5px; border: 1px solid #9d7770; background: #fff7ed; color: #793f46; font-weight: bold; }
+.main-btn, #savePhoto, #retryPhoto { display: block; width: 100%; margin: 10px 0; }
+.main-btn { background: #873f46; color: white; }
+button:disabled { opacity: 0.4; cursor: not-allowed !important; }
+button:focus-visible, input:focus-visible { outline: 3px solid #c4815b; outline-offset: 2px; }
+.notice { font-family: Arial, sans-serif; font-size: 11px; line-height: 1.8; color: #8c7465; text-align: center; }
+.snow-container { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+.snowflake { position: absolute; top: -30px; color: white; opacity: 0.8; animation: snowfall linear infinite; }
+@keyframes snowfall { to { transform: translateY(110vh) rotate(240deg); } }
+footer { font-size: 11px; letter-spacing: 2px; color: #94786c; padding: 25px; }
+@media (max-width: 600px) { body { padding: 20px 12px; } .container { gap: 25px; margin: 30px auto; } .control-section { width: 100%; } .preview-section { width: 260px; } h1 { font-size: 34px; } }
+@media (prefers-reduced-motion: reduce) { .snowflake { animation: none; } }
+/* Image sticker additions */
+.sticker-options button { display: grid; place-items: center; min-height: 68px; }
+.sticker-options img { width: 48px; height: 48px; object-fit: contain; }
+.placed-sticker {
+    position: absolute;
+
+    transform: translate(-50%, -50%);
+
+    padding: 0;
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    cursor: grab;
+    touch-action: none;
+
+    pointer-events: auto;
+}
+
+.placed-sticker img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+.film-header,.film-footer { color: inherit; }
+
+/* Match live preview to exported unrotated photo */
+.polaroid { transform: none; }
+.polaroid:has(.film-header) { color: #57463e; }
+.polaroid[style*="#883d42"], .polaroid[style*="#66745b"] { color: #fff5e5; }
+/* Tape is drawn into the exported PNG too. */
